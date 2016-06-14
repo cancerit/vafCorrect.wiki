@@ -5,9 +5,13 @@ cgpVaf.pl -d testdir -o testdir/output  -g testdir/genome.fa -a indel -e .vcf.gz
 
 Example input bed file [optional]:
 example bed format
-`#chr    pos ref alt
+#chr    pos ref alt
+
 1       16894612        T       G
+
 1       16900912        G       A
-1       16901539        G       T`
+
+1       16901539        G       T
+
 
 
