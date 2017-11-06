@@ -8,9 +8,13 @@ This script facilitates unbiased pileup[MNV] and exonerate[Indel] based VAF calc
 Example input bed file [optional]:
 example bed format
 `###chr    pos ref alt`
+
 `1       16894612        T       G`
+
 `1       16900912        G       A`
+
 `1       16901539        G       T`
+
 
 
 
