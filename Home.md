@@ -6,9 +6,8 @@ This script facilitates unbiased pileup[MNV] and exonerate[Indel] based VAF calc
 `cgpVaf.pl -d testdir -o testdir/output  -g testdir/genome.fa -a indel -e .vcf.gz -nn <normalSample> -tn <tumourSample>`
 
 Example input bed file [optional]:
-example bed format
 
-`###chr    pos ref alt`
+`#chr    pos ref alt`
 
 `1       16894612        T       G`
 
