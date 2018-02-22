@@ -1,9 +1,20 @@
-# Welcome to the vafCorrect wiki!
-
-[Handling ambiguiously mapped reads](files/Indel-scenario.html "Handling ambiguiously mapped reads")
+# vafCorrect: unbiased variant allele fraction correction
 
 If an individual has more than one tumour sample it is helpful to perform comparative analysis of variant data on multiple tumour samples in unbiased manner.
-This script facilitates unbiased pileup [ for SNV] and exonerate [ for Indel] based VAF calculation for union of variant sites in a set of related samples.
+
+vafCorrect facilitate unbiased variant allele fraction calculation for SNP and indels for union of variant sites in the set of use defined group of samples.
+
+vafCorrect filter reads with flags NOT_PRIMARY_ALIGN, VENDER_FAIL, UNMAPPED, SUPP_ALIGNMENT however uses any unmapped reads whose pair is mapped within the vicinity [ defined by library insert size] of indel site,  resulting reads were aligned  using exonerate to original reference sequence and alternate reference sequence [ created by inserting indel variant at given reference location].
+
+Exonerate output is parsed to count fraction of reads aligned to original reference and alternate reference sequence.
+
+Reads that are mapped with equal identity score on reference and alternate sequence were reported as ambiguous reads while reads that are present at the variant location however doesn’t map to either reference sequences wee categorised as unknown reads.
+
+
+For substitution we discard reads that are flagged  as NOT_PRIMARY_ALIGN,VENDER_FAIL,DUP_READ,SUPP_ALIGNMENT. Bio::DB::HTS is used to get unbiased pileup results.
+
+
+1. [Handling ambiguiously mapped reads](files/IT-Ambiguiousreadassigment-220218-1042-32.pdf "Handling ambiguiously mapped reads")
 
 ```
 cgpVaf.pl -d testdir -o testdir/output  -g testdir/genome.fa -a indel -e .vcf.gz \
