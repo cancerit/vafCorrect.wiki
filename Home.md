@@ -16,6 +16,8 @@ For substitution we discard reads that are flagged  as NOT_PRIMARY_ALIGN,VENDER_
 
 1. [Handling ambiguiously mapped reads](files/IT-Ambiguiousreadassigment-220218-1042-32.pdf "Handling ambiguiously mapped reads")
 
+2. Example command line
+
 ```
 cgpVaf.pl -d testdir -o testdir/output  -g testdir/genome.fa -a indel -e .vcf.gz \
   -nn <normalSample> -tn <tumourSample>
