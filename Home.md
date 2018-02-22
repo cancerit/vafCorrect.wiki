@@ -4,14 +4,17 @@ If an individual has more than one tumour sample it is helpful to perform compar
 
 vafCorrect facilitate unbiased variant allele fraction calculation for SNP and indels for union of variant sites in the set of use defined group of samples.
 
-vafCorrect filter reads with flags NOT_PRIMARY_ALIGN, VENDER_FAIL, UNMAPPED, SUPP_ALIGNMENT however uses any unmapped reads whose pair is mapped within the vicinity [ defined by library insert size] of indel site,  resulting reads were aligned  using exonerate to original reference sequence and alternate reference sequence [ created by inserting indel variant at given reference location].
+vafcorrect filter reads with flags NOT_PRIMARY_ALIGN, VENDER_FAIL, UNMAPPED, SUPP_ALIGNMENT however uses any unmapped reads whose pair is mapped within the vicinity [ defined by library insert size] of indel site,  resulting reads were aligned  using exonerate to original reference sequence and alternate reference sequence [ created by inserting indel variant at given reference location].
 
-Exonerate output is parsed to count fraction of reads aligned to original reference and alternate reference sequence.
+Exonerate output is parsed to count fraction of reads aligned to original reference [WTR: Wild type reads] and alternate reference sequence[MTR: Mutant reads].
 
-Reads that are mapped with equal identity score on reference and alternate sequence were reported as ambiguous reads while reads that are present at the variant location however doesn’t map to either reference sequences wee categorised as unknown reads.
+Reads that are mapped with equal identity score on reference and alternate sequence were reported as ambiguous [AMB] reads while reads that are present at the variant location however doesn’t map to either reference sequences wee categorised as unknown reads[UNK].
 
+For substitution we discard reads that are flagged  as NOT_PRIMARY_ALIGN,VENDER_FAIL,DUP_READ,SUPP_ALIGNMENT. 
 
-For substitution we discard reads that are flagged  as NOT_PRIMARY_ALIGN,VENDER_FAIL,DUP_READ,SUPP_ALIGNMENT. Bio::DB::HTS is used to get unbiased pileup results.
+Bio::DB::HTS is used to get unbiased pileup results.
+
+VAF: variant alleler fraction is calculated as:  ``` VAF = MTR/(WTR+MTR) ```
 
 
 1. [Handling ambiguiously mapped reads](files/IT-Ambiguiousreadassigment-220218-1042-32.pdf "Handling ambiguiously mapped reads")
