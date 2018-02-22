@@ -26,7 +26,7 @@ cgpVaf.pl -d testdir -o testdir/output  -g testdir/genome.fa -a indel -e .vcf.gz
   -nn <normalSample> -tn <tumourSample>
 ```
 
-Usr can restrict analysis to set of locations using custom bed file
+User can restrict analysis to set of locations using custom bed file
 
 Example input bed file [optional]:
 
